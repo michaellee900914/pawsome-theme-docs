@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pawsome 主题文档 — NextPage Studio</title>
+<style>
+  :root { --ink:#3d2c29; --bg:#fff8f1; --accent:#bc5232; --line:#e8ddd3; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:var(--ink); background:#fff; line-height:1.65; }
+  header { background:var(--bg); border-bottom:1px solid var(--line); padding:2rem 1.5rem; }
+  header .wrap { max-width:52rem; margin:0 auto; }
+  header h1 { margin:0 0 .25rem; font-size:1.6rem; }
+  header p { margin:0; opacity:.75; font-size:.95rem; }
+  main { max-width:52rem; margin:0 auto; padding:2rem 1.5rem 4rem; }
+  h1 { font-size:1.5rem; }
+  h2 { margin-top:2.5rem; padding-top:1rem; border-top:1px solid var(--line); font-size:1.3rem; }
+  h3 { margin-top:1.75rem; font-size:1.1rem; }
+  table { width:100%; border-collapse:collapse; margin:1rem 0; font-size:.92rem; }
+  th, td { text-align:left; padding:.5rem .75rem; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { background:var(--bg); }
+  code { background:var(--bg); padding:.1rem .35rem; border-radius:4px; font-size:.88em; }
+  .note { background:var(--bg); border-left:3px solid var(--accent); padding:.75rem 1rem; border-radius:0 6px 6px 0; }
+  hr { border:0; border-top:1px solid var(--line); margin:2rem 0; }
+  ul, ol { padding-left:1.25rem; }
+  footer { border-top:1px solid var(--line); padding:1.5rem; text-align:center; font-size:.85rem; opacity:.7; }
+  a { color:var(--accent); }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Pawsome theme documentation</h1>
+  <p>v1.0.0 · by <a href="https://github.com/michaellee900914">NextPage Studio</a> · <a href="support.html">Contact support</a> · <a href="index.html">English</a></p>
+</div></header>
+<main>
+<p class="note">本文档由 Kimi 从对话记录整理生成，持续更新。
+最后更新：2026-07-29 · 主题版本 v1.0.0 · NextPage Studio</p>
+<hr>
+<h2>1. 主题简介</h2>
+<p>Pawsome 是专为宠物用品商店设计的 Shopify 主题，内置三套行业预设：</p>
+<ul>
+<li><strong>Pawsome</strong>（主预设）：订阅导向，陶土橙主色，PDP 默认展开成分与营养</li>
+<li><strong>Pet Gear</strong>：装备尺码导向，鼠尾草绿主色，PDP 默认展开材质与护理</li>
+<li><strong>Premium Editorial</strong>：编辑内容导向，燕麦+深炭双色系，衬线字体</li>
+</ul>
+<p>核心差异化功能：</p>
+<ul>
+<li><strong>Size Assistant（尺码助手）</strong>：产品页三合一弹层——尺码表、量体指南、品种尺码建议</li>
+<li><strong>营养保证值表</strong>：宠粮产品的成分与营养保证值手风琴</li>
+<li><strong>订阅购买盒</strong>：Subscribe &amp; Save 订阅折扣选择器（基于 Shopify selling plans）</li>
+<li><strong>捆绑优惠</strong>：买 2/3/4 件阶梯折扣展示</li>
+<li><strong>品种/宠物类型导购</strong>：Dogs / Cats 分类导航与筛选</li>
+</ul>
+<h2>2. 快速上手</h2>
+<ol>
+<li>在 Shopify 后台 在线商店 → 主题 中安装 Pawsome</li>
+<li>选择预设：自定义 → 主题设置 → 选择 Pawsome / Pet Gear / Premium Editorial</li>
+<li>上传 logo（支持横版/竖版任意宽高比）与 favicon</li>
+<li>配置主菜单（支持多级下拉）与页脚菜单</li>
+<li>发布前用预览模式检查首页、合集页、产品页、购物车</li>
+</ol>
+<h2>3. 宠物数据设置（重要：尺码助手与营养表的数据来源）</h2>
+<p>主题的尺码助手和营养表读取 Shopify metafields。<strong>未配置数据的模块会自动隐藏，不会显示空白。</strong></p>
+<h3>3.1 Metaobject 定义（设置 → 自定义数据 → Metaobjects）</h3>
+<p><strong>Size chart entry（尺码表条目）</strong>，4 个单行文本字段：</p>
+<table>
+<tr><th>字段</th><th>键</th><th>示例</th></tr>
+<tr><td>Size</td><td><code>size</code></td><td><code>M</code></td></tr>
+<tr><td>Chest</td><td><code>chest</code></td><td><code>41–51 cm</code></td></tr>
+<tr><td>Back length</td><td><code>back_length</code></td><td><code>31–40 cm</code></td></tr>
+<tr><td>Neck</td><td><code>neck</code></td><td><code>29–36 cm</code></td></tr>
+</table>
+<p><strong>Nutrition facts（营养保证值）</strong>，5 个单行文本字段：</p>
+<table>
+<tr><th>字段</th><th>键</th><th>示例</th></tr>
+<tr><td>Calories</td><td><code>calories</code></td><td><code>380 kcal/cup</code></td></tr>
+<tr><td>Protein</td><td><code>protein</code></td><td><code>≥ 38%</code></td></tr>
+<tr><td>Fat</td><td><code>fat</code></td><td><code>≥ 18%</code></td></tr>
+<tr><td>Fiber</td><td><code>fiber</code></td><td><code>≤ 5%</code></td></tr>
+<tr><td>Moisture</td><td><code>moisture</code></td><td><code>≤ 5%</code></td></tr>
+</table>
+<h3>3.2 产品 Metafields（设置 → 自定义数据 → 产品）</h3>
+<table>
+<tr><th>名称</th><th>键（namespace.custom）</th><th>类型</th><th>用途</th></tr>
+<tr><td>Badge text</td><td><code>custom.badge_text</code></td><td>单行文本</td><td>产品徽章（如 "just in"）</td></tr>
+<tr><td>Materials</td><td><code>custom.materials</code></td><td>多行文本</td><td>PDP 手风琴 Materials and care</td></tr>
+<tr><td>Care instructions</td><td><code>custom.care_instructions</code></td><td>多行文本</td><td>同上</td></tr>
+<tr><td>Ingredients</td><td><code>custom.ingredients</code></td><td>多行文本</td><td>宠粮成分表</td></tr>
+<tr><td>Breed fit</td><td><code>custom.breed_fit</code></td><td>单行文本（列表）</td><td>品种建议，格式 <code>Corgi→M</code></td></tr>
+<tr><td>Size chart</td><td><code>custom.size_chart</code></td><td>Metaobject 引用列表（size_chart_entry）</td><td>尺码助手尺码表</td></tr>
+<tr><td>Size guide page</td><td><code>custom.size_guide_page</code></td><td>页面引用</td><td>量体指南自定义内容（无则显示默认三步指南）</td></tr>
+<tr><td>Nutrition facts</td><td><code>custom.nutrition_facts</code></td><td>Metaobject 引用（nutrition_facts）</td><td>营养表</td></tr>
+</table>
+<h3>3.3 数据流向</h3>
+<ul>
+<li>产品页"尺码助手"按钮：有任一数据源（尺码表/品种建议）时显示</li>
+<li>量体指南 Tab：始终可用，未指定页面时显示默认三步量体文案</li>
+<li>PDP 手风琴 Tab 默认展开项由预设决定（Pawsome=成分营养 / Pet Gear=材质护理 / Premium Editorial=描述）</li>
+</ul>
+<h2>4. 订阅功能（Subscribe &amp; Save）</h2>
+<ol>
+<li>在 Shopify 后台安装任意订阅 App 或使用 Shopify 原生 selling plans</li>
+<li>为产品创建 selling plan（如"每月配送，85 折"）</li>
+<li>PDP 自动显示订阅 vs 一次性购买选择器与配送周期下拉</li>
+<li>购物车与客户订单页自动显示订阅信息</li>
+</ol>
+<h2>5. 常见问题（FAQ）</h2>
+<p><strong>Q：尺码助手按钮没有显示？</strong><br>
+A：检查产品是否配置了 Size chart 或 Breed fit metafield，两者全空时按钮自动隐藏。</p>
+<p><strong>Q：营养表没有显示？</strong><br>
+A：确认 Nutrition facts metaobject 定义已创建、条目已录入、并已关联到产品的 custom.nutrition_facts metafield。</p>
+<p><strong>Q：区间价什么时候显示？</strong><br>
+A：仅当产品多个变体价格不同时，自动显示 "$19.99 – $29.99" 区间价。</p>
+<p><strong>Q：如何添加礼品卡收件人功能？</strong><br>
+A：礼品卡产品的购买表单自带"Send as gift"选项（收件人邮箱/姓名/留言/发送日期），无需配置。</p>
+<p><strong>Q：支持哪些浏览器？</strong><br>
+A：Safari / Chrome / Firefox / Edge 近 2–3 个版本，移动端 Safari / Chrome / Samsung Internet，以及 Instagram / Facebook / Pinterest 内置浏览器。</p>
+<h2>6. 支持政策</h2>
+<ul>
+<li>响应时间：2 个工作日内回复</li>
+<li>免费支持范围：主题 bug 修复、使用问题解答</li>
+<li>不包含：定制开发、第三方 App 集成调试（可另行报价）</li>
+<li>联系表单：<a href="support.html">Contact support</a></li>
+<li>修改主题代码前请先复制主题副本；复杂定制建议聘请 Shopify Partner</li>
+</ul>
+<h2>7. 更新日志</h2>
+<p>见 release-notes.md（v1.0.0 起）。</p>
+</main>
+<footer>Pawsome theme by NextPage Studio · Documentation updated 2026-07-30</footer>
+</body>
+</html>
